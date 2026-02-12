@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    tools:context=".MainActivity">
+
+    <!-- Left Side Menu -->
+    <LinearLayout
+        android:id="@+id/leftMenu"
+        android:layout_width="80dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:background="#1A1A1A"
+        android:padding="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomToolbar">
+
+        <TextView
+            android:id="@+id/menuDisplay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="显示"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:gravity="center"
+            android:background="@drawable/menu_item_bg" />
+
+        <TextView
+            android:id="@+id/menuFunction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="功能"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/menu_item_bg" />
+
+        <TextView
+            android:id="@+id/menuSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="设置"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:padding="12dp"
+            android:gravity="center"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/menu_item_bg" />
+
+    </LinearLayout>
+
+    <!-- Submenus -->
+    <LinearLayout
+        android:id="@+id/submenuDisplay"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#2A2A2A"
+        android:padding="8dp"
+        android:visibility="gone"
+        android:elevation="8dp"
+        app:layout_constraintStart_toEndOf="@id/leftMenu"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btnBrightness"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="亮度"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+        <Button
+            android:id="@+id/btnContrast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="对比度"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+        <Button
+            android:id="@+id/btnSaturation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="饱和度"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/submenuFunction"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#2A2A2A"
+        android:padding="8dp"
+        android:visibility="gone"
+        android:elevation="8dp"
+        app:layout_constraintStart_toEndOf="@id/leftMenu"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="60dp">
+
+        <Button
+            android:id="@+id/btnGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="网格"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+        <Button
+            android:id="@+id/btnCenterMark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="中心标记"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+        <Button
+            android:id="@+id/btnSafeArea"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="安全区"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/submenuSettings"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#2A2A2A"
+        android:padding="8dp"
+        android:visibility="gone"
+        android:elevation="8dp"
+        app:layout_constraintStart_toEndOf="@id/leftMenu"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_marginTop="120dp">
+
+        <Button
+            android:id="@+id/btnLoadImage"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="加载图片"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+        <Button
+            android:id="@+id/btnResetSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="重置设置"
+            android:textSize="12sp"
+            style="@style/SubMenuButton" />
+
+    </LinearLayout>
+
+    <!-- Center Display Area (1920x1080 simulated) -->
+    <FrameLayout
+        android:id="@+id/displayArea"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#000000"
+        app:layout_constraintStart_toEndOf="@id/leftMenu"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottomToolbar"
+        app:layout_constraintDimensionRatio="16:9">
+
+        <!-- Main Display Image -->
+        <ImageView
+            android:id="@+id/displayImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:background="#1A1A1A" />
+
+        <!-- Grid Overlay -->
+        <View
+            android:id="@+id/gridOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/grid_overlay"
+            android:visibility="gone" />
+
+        <!-- Center Mark -->
+        <View
+            android:id="@+id/centerMark"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/center_mark"
+            android:visibility="gone" />
+
+        <!-- Safe Area Overlay -->
+        <View
+            android:id="@+id/safeAreaOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/safe_area"
+            android:visibility="gone" />
+
+        <!-- Aspect Ratio Overlay -->
+        <com.cameramonitor.app.overlay.AspectRatioOverlay
+            android:id="@+id/aspectRatioOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Color Filter Overlay -->
+        <com.cameramonitor.app.overlay.ColorFilterOverlay
+            android:id="@+id/colorFilterOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Zebra Overlay -->
+        <com.cameramonitor.app.overlay.ZebraOverlay
+            android:id="@+id/zebraOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Info Display -->
+        <TextView
+            android:id="@+id/infoDisplay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:padding="8dp"
+            android:textColor="#00FF00"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:text="1920×1080 | 16:9" />
+
+    </FrameLayout>
+
+    <!-- Bottom Quick Toolbar -->
+    <LinearLayout
+        android:id="@+id/bottomToolbar"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:orientation="horizontal"
+        android:background="#1A1A1A"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Quick Key 1: Aspect Ratio -->
+        <Button
+            android:id="@+id/btnAspectRatio"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="画幅: 无"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="@drawable/toolbar_button_bg"
+            android:layout_marginEnd="8dp" />
+
+        <!-- Quick Key 2: Monochrome -->
+        <Button
+            android:id="@+id/btnMonochrome"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="单色: 关"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="@drawable/toolbar_button_bg"
+            android:layout_marginHorizontal="8dp" />
+
+        <!-- Quick Key 3: Zebra -->
+        <Button
+            android:id="@+id/btnZebra"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:text="斑马纹: 关"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:background="@drawable/toolbar_button_bg"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
